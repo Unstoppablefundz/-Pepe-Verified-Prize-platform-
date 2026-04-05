@@ -18,9 +18,17 @@
         }
 
         .hero-bg {
-            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)), url('https://tse2.mm.bing.net/th/id/OIP.vN6f7tTLAtfNhlU-4KuHdQHaHY?dpr=1.7&pid=ImgDetMain&o=7&rm=3');
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.85)), 
+                        url('https://tse2.mm.bing.net/th/id/OIP.vN6f7tTLAtfNhlU-4KuHdQHaHY?dpr=1.7&pid=ImgDetMain&o=7&rm=3');
             background-size: cover;
             background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* New overlay for better text readability */
+        .bio-overlay {
+            background: rgba(15, 23, 42, 0.92); /* Deep slate with high opacity */
+            backdrop-filter: blur(12px);
         }
 
         .prize-card {
@@ -47,10 +55,11 @@
     </style>
 </head>
 <body class="bg-zinc-950 text-white">
+
     <!-- Language Switcher -->
     <div class="fixed top-4 right-4 z-50 flex gap-2">
         <button onclick="switchLanguage('en')" id="btn-en" 
-                class="lang-btn px-4 py-2 bg-white/10 hover:bg-white/20 rounded-full text-sm font-medium backdrop-blur-md active">
+                class="lang-btn px-4 py-2 bg-white/10 hover:bg-white/20 rounded-full text-sm font-medium backdrop-blur-md">
             🇬🇧 English
         </button>
         <button onclick="switchLanguage('es')" id="btn-es" 
@@ -60,51 +69,55 @@
     </div>
 
     <!-- Welcome / Bio Page -->
-    <section id="welcome" class="min-h-screen hero-bg flex items-center justify-center">
-        <div class="max-w-4xl mx-auto text-center px-6">
-            <!-- Logo / Photo -->
-            <div class="mx-auto mb-8 w-48 h-48 rounded-2xl overflow-hidden border-4 border-green-500 shadow-2xl">
-                <img src="https://tse2.mm.bing.net/th/id/OIP.vN6f7tTLAtfNhlU-4KuHdQHaHY?dpr=1.7&pid=ImgDetMain&o=7&rm=3" 
-                     alt="Jose Reyes Castillo - Pepe Millonario" 
-                     class="w-full h-full object-cover">
-            </div>
-
-            <h1 class="heading-font text-6xl md:text-7xl font-bold mb-2 tracking-tight">
-                Jose Reyes Castillo
-            </h1>
-            <p class="text-3xl text-green-400 mb-8 font-medium">(Pepe Millonario)</p>
-
-            <div class="max-w-2xl mx-auto">
-                <p id="bio-text" class="text-xl leading-relaxed text-zinc-200 mb-10">
-                    A distinguished philanthropist and financial supporter, widely recognized for empowering individuals through various forms of financial assistance and opportunities.
-                </p>
-
-                <div class="flex flex-col md:flex-row gap-8 justify-center mb-12">
-                    <div class="flex items-start gap-4">
-                        <i class="fa-solid fa-check text-green-500 text-3xl mt-1"></i>
-                        <div>
-                            <p id="trust-text1" class="font-semibold">Verified and trusted by over 127,000 people worldwide</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <i class="fa-solid fa-check text-green-500 text-3xl mt-1"></i>
-                        <div>
-                            <p id="trust-text2" class="font-semibold">Dedicated to uplifting lives and creating real change</p>
-                        </div>
-                    </div>
+    <section id="welcome" class="min-h-screen hero-bg flex items-center justify-center relative">
+        
+        <!-- Text Overlay Layer -->
+        <div class="bio-overlay absolute inset-0 flex items-center justify-center">
+            <div class="max-w-4xl mx-auto text-center px-6 py-16">
+                <!-- Logo / Photo -->
+                <div class="mx-auto mb-10 w-52 h-52 rounded-3xl overflow-hidden border-4 border-green-500 shadow-2xl ring-2 ring-green-400/30">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.vN6f7tTLAtfNhlU-4KuHdQHaHY?dpr=1.7&pid=ImgDetMain&o=7&rm=3" 
+                         alt="Jose Reyes Castillo - Pepe Millonario" 
+                         class="w-full h-full object-cover">
                 </div>
 
-                <p id="slogan" class="italic text-2xl text-green-300 mb-12">
-                    Building trust. Changing lives. Making a difference.
-                </p>
+                <h1 class="heading-font text-6xl md:text-7xl font-bold mb-3 tracking-tighter text-white">
+                    Jose Reyes Castillo
+                </h1>
+                <p class="text-4xl text-green-400 mb-10 font-medium">(Pepe Millonario)</p>
 
-                <button onclick="goToForm()" 
-                        class="group relative px-12 py-6 bg-green-500 hover:bg-green-600 text-black font-semibold text-2xl rounded-2xl transition-all duration-300 flex items-center gap-4 mx-auto shadow-xl shadow-green-500/50">
-                    <span id="request-btn">REQUEST SUPPORT</span>
-                    <i class="fa-solid fa-arrow-right group-active:translate-x-2 transition-transform"></i>
-                </button>
+                <div class="max-w-2xl mx-auto">
+                    <p id="bio-text" class="text-xl leading-relaxed text-zinc-100 mb-12">
+                        A distinguished philanthropist and financial supporter, widely recognized for empowering individuals through various forms of financial assistance and opportunities.
+                    </p>
 
-                <p class="mt-8 text-zinc-400 text-sm">Guided by strong Christian values • Honesty & Transparency</p>
+                    <div class="flex flex-col md:flex-row gap-10 justify-center mb-14">
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-check text-green-500 text-3xl mt-1"></i>
+                            <div>
+                                <p id="trust-text1" class="font-semibold text-lg text-white">Verified and trusted by over 127,000 people worldwide</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-check text-green-500 text-3xl mt-1"></i>
+                            <div>
+                                <p id="trust-text2" class="font-semibold text-lg text-white">Dedicated to uplifting lives and creating real change</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="slogan" class="italic text-3xl text-green-300 mb-16 font-light">
+                        Building trust. Changing lives. Making a difference.
+                    </p>
+
+                    <button onclick="goToForm()" 
+                            class="group relative px-14 py-7 bg-green-500 hover:bg-green-600 text-black font-semibold text-2xl rounded-3xl transition-all duration-300 flex items-center gap-4 mx-auto shadow-2xl shadow-green-600/50 hover:scale-105">
+                        <span id="request-btn">REQUEST SUPPORT</span>
+                        <i class="fa-solid fa-arrow-right group-active:translate-x-3 transition-transform"></i>
+                    </button>
+
+                    <p class="mt-10 text-zinc-400 text-sm">Guided by strong Christian values • Honesty & Transparency</p>
+                </div>
             </div>
         </div>
     </section>
@@ -133,7 +146,6 @@
                     </div>
                 </div>
 
-                <!-- Hidden prize input -->
                 <input type="hidden" name="selected_prize" id="selected_prize">
 
                 <!-- Name -->
@@ -176,7 +188,6 @@
     </footer>
 
     <script>
-        // Prize options data
         const prizes = [
             { id: 1, prize: "$25,000", bid: "$50" },
             { id: 2, prize: "$50,000", bid: "$100" },
@@ -187,7 +198,6 @@
             { id: 7, prize: "$500,000", bid: "$500" }
         ];
 
-        // Translations
         const translations = {
             en: {
                 bio: "A distinguished philanthropist and financial supporter, widely recognized for empowering individuals through various forms of financial assistance and opportunities.",
@@ -218,6 +228,7 @@
         };
 
         let currentLang = 'en';
+        let selectedElement = null;
 
         function populatePrizes() {
             const container = document.getElementById('prize-options');
@@ -242,33 +253,22 @@
             });
         }
 
-        let selectedElement = null;
-
         function selectPrize(prize, element) {
-            // Remove previous selection
-            if (selectedElement) {
-                selectedElement.classList.remove('border-green-500', 'bg-green-500/10');
-            }
-            
-            // Select new
+            if (selectedElement) selectedElement.classList.remove('border-green-500', 'bg-green-500/10');
             element.classList.add('border-green-500', 'bg-green-500/10');
             selectedElement = element;
-            
             document.getElementById('selected_prize').value = `Get ${prize.prize} = Bid ${prize.bid}`;
         }
 
         function switchLanguage(lang) {
             currentLang = lang;
             
-            // Update buttons
             document.getElementById('btn-en').classList.toggle('bg-green-500', lang === 'en');
             document.getElementById('btn-en').classList.toggle('text-black', lang === 'en');
             document.getElementById('btn-es').classList.toggle('bg-green-500', lang === 'es');
             document.getElementById('btn-es').classList.toggle('text-black', lang === 'es');
             
-            // Update texts
             const t = translations[lang];
-            
             document.getElementById('bio-text').textContent = t.bio;
             document.getElementById('trust-text1').textContent = t.trust1;
             document.getElementById('trust-text2').textContent = t.trust2;
@@ -293,23 +293,18 @@
             document.getElementById('welcome').classList.remove('hidden');
         }
 
-        // Form handling
         document.getElementById('support-form').addEventListener('submit', function(e) {
-            const prizeValue = document.getElementById('selected_prize').value;
-            if (!prizeValue) {
+            if (!document.getElementById('selected_prize').value) {
                 e.preventDefault();
                 alert(currentLang === 'es' ? 'Por favor selecciona un premio' : 'Please select a prize');
-                return;
             }
         });
 
         // Initialize
-        window.onload = function() {
+        window.onload = () => {
             populatePrizes();
-            switchLanguage('en'); // Default to English
-            
-            // Tailwind script already loaded via CDN
+            switchLanguage('en');
         };
     </script>
 </body>
-      </html>
+    </html>
