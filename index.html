@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pepe Millonario - Support Request</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)), url('https://tse2.mm.bing.net/th/id/OIP.vN6f7tTLAtfNhlU-4KuHdQHaHY?dpr=1.7&pid=ImgDetMain&o=7&rm=3');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .prize-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .prize-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .form-input {
+            transition: all 0.2s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #22c55e;
+            box-shadow: 0 0 0 3px rgba(134, 239, 172, 0.3);
+        }
+
+        .lang-btn {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white">
+    <!-- Language Switcher -->
+    <div class="fixed top-4 right-4 z-50 flex gap-2">
+        <button onclick="switchLanguage('en')" id="btn-en" 
+                class="lang-btn px-4 py-2 bg-white/10 hover:bg-white/20 rounded-full text-sm font-medium backdrop-blur-md active">
+            🇬🇧 English
+        </button>
+        <button onclick="switchLanguage('es')" id="btn-es" 
+                class="lang-btn px-4 py-2 bg-white/10 hover:bg-white/20 rounded-full text-sm font-medium backdrop-blur-md">
+            🇪🇸 Español
+        </button>
+    </div>
+
+    <!-- Welcome / Bio Page -->
+    <section id="welcome" class="min-h-screen hero-bg flex items-center justify-center">
+        <div class="max-w-4xl mx-auto text-center px-6">
+            <!-- Logo / Photo -->
+            <div class="mx-auto mb-8 w-48 h-48 rounded-2xl overflow-hidden border-4 border-green-500 shadow-2xl">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.vN6f7tTLAtfNhlU-4KuHdQHaHY?dpr=1.7&pid=ImgDetMain&o=7&rm=3" 
+                     alt="Jose Reyes Castillo - Pepe Millonario" 
+                     class="w-full h-full object-cover">
+            </div>
+
+            <h1 class="heading-font text-6xl md:text-7xl font-bold mb-2 tracking-tight">
+                Jose Reyes Castillo
+            </h1>
+            <p class="text-3xl text-green-400 mb-8 font-medium">(Pepe Millonario)</p>
+
+            <div class="max-w-2xl mx-auto">
+                <p id="bio-text" class="text-xl leading-relaxed text-zinc-200 mb-10">
+                    A distinguished philanthropist and financial supporter, widely recognized for empowering individuals through various forms of financial assistance and opportunities.
+                </p>
+
+                <div class="flex flex-col md:flex-row gap-8 justify-center mb-12">
+                    <div class="flex items-start gap-4">
+                        <i class="fa-solid fa-check text-green-500 text-3xl mt-1"></i>
+                        <div>
+                            <p id="trust-text1" class="font-semibold">Verified and trusted by over 127,000 people worldwide</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i class="fa-solid fa-check text-green-500 text-3xl mt-1"></i>
+                        <div>
+                            <p id="trust-text2" class="font-semibold">Dedicated to uplifting lives and creating real change</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="slogan" class="italic text-2xl text-green-300 mb-12">
+                    Building trust. Changing lives. Making a difference.
+                </p>
+
+                <button onclick="goToForm()" 
+                        class="group relative px-12 py-6 bg-green-500 hover:bg-green-600 text-black font-semibold text-2xl rounded-2xl transition-all duration-300 flex items-center gap-4 mx-auto shadow-xl shadow-green-500/50">
+                    <span id="request-btn">REQUEST SUPPORT</span>
+                    <i class="fa-solid fa-arrow-right group-active:translate-x-2 transition-transform"></i>
+                </button>
+
+                <p class="mt-8 text-zinc-400 text-sm">Guided by strong Christian values • Honesty & Transparency</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section id="form-section" class="hidden min-h-screen bg-zinc-900 py-20">
+        <div class="max-w-2xl mx-auto px-6">
+            <div class="flex justify-between items-center mb-12">
+                <button onclick="goBack()" class="flex items-center gap-2 text-green-400 hover:text-green-500">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span id="back-text">Back to Bio</span>
+                </button>
+                <h2 id="form-title" class="heading-font text-4xl font-bold text-center">Prize Support Request</h2>
+            </div>
+
+            <form id="support-form" action="https://formspree.io/f/xvzvvevl" method="POST" 
+                  class="bg-zinc-800/70 backdrop-blur-xl p-10 rounded-3xl border border-zinc-700">
+                
+                <!-- Prize Selection -->
+                <div class="mb-10">
+                    <label class="block text-green-400 text-sm font-medium mb-4 tracking-widest">
+                        ★ SELECT PRIZE
+                    </label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="prize-options">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Hidden prize input -->
+                <input type="hidden" name="selected_prize" id="selected_prize">
+
+                <!-- Name -->
+                <div class="mb-8">
+                    <label class="block text-green-400 text-sm font-medium mb-2" id="name-label">COMPLETE NAME</label>
+                    <input type="text" name="full_name" required
+                           class="form-input w-full bg-zinc-900 border border-zinc-700 focus:border-green-500 rounded-2xl px-6 py-5 text-lg outline-none">
+                </div>
+
+                <!-- Phone -->
+                <div class="mb-10">
+                    <label class="block text-green-400 text-sm font-medium mb-2" id="phone-label">PHONE NUMBER</label>
+                    <input type="tel" name="phone_number" required
+                           class="form-input w-full bg-zinc-900 border border-zinc-700 focus:border-green-500 rounded-2xl px-6 py-5 text-lg outline-none">
+                </div>
+
+                <!-- Notice -->
+                <div class="bg-yellow-500/10 border border-yellow-500/30 p-6 rounded-2xl mb-10">
+                    <p class="text-yellow-400 text-center font-medium flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span id="notice-text">This support is only available for people in the USA</span>
+                    </p>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit"
+                        class="w-full bg-green-500 hover:bg-green-600 text-black font-bold text-xl py-7 rounded-2xl transition-all active:scale-[0.98] flex items-center justify-center gap-3">
+                    <span id="submit-text">SEND REQUEST</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+                <p class="text-center text-zinc-500 text-xs mt-6">We respect your privacy • All information is secure</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 text-center text-zinc-500 text-sm">
+        <p>© 2026 Pepe Millonario • Guided by Faith & Integrity</p>
+    </footer>
+
+    <script>
+        // Prize options data
+        const prizes = [
+            { id: 1, prize: "$25,000", bid: "$50" },
+            { id: 2, prize: "$50,000", bid: "$100" },
+            { id: 3, prize: "$100,000", bid: "$150" },
+            { id: 4, prize: "$200,000", bid: "$200" },
+            { id: 5, prize: "$300,000", bid: "$300" },
+            { id: 6, prize: "$400,000", bid: "$400" },
+            { id: 7, prize: "$500,000", bid: "$500" }
+        ];
+
+        // Translations
+        const translations = {
+            en: {
+                bio: "A distinguished philanthropist and financial supporter, widely recognized for empowering individuals through various forms of financial assistance and opportunities.",
+                trust1: "Verified and trusted by over 127,000 people worldwide",
+                trust2: "Dedicated to uplifting lives and creating real change",
+                slogan: "Building trust. Changing lives. Making a difference.",
+                requestBtn: "REQUEST SUPPORT",
+                back: "Back to Bio",
+                formTitle: "Prize Support Request",
+                nameLabel: "COMPLETE NAME",
+                phoneLabel: "PHONE NUMBER",
+                notice: "This support is only available for people in the USA",
+                submit: "SEND REQUEST"
+            },
+            es: {
+                bio: "Un distinguido filántropo y apoyo financiero, ampliamente reconocido por empoderar a las personas a través de diversas formas de asistencia financiera y oportunidades.",
+                trust1: "Verificado y confiado por más de 127,000 personas en todo el mundo",
+                trust2: "Dedicado a elevar vidas y crear un cambio real",
+                slogan: "Construyendo confianza. Cambiando vidas. Haciendo la diferencia.",
+                requestBtn: "SOLICITAR APOYO",
+                back: "Volver al Perfil",
+                formTitle: "Solicitud de Premio",
+                nameLabel: "NOMBRE COMPLETO",
+                phoneLabel: "NÚMERO DE TELÉFONO",
+                notice: "Este apoyo solo está disponible para personas en EE.UU.",
+                submit: "ENVIAR SOLICITUD"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function populatePrizes() {
+            const container = document.getElementById('prize-options');
+            container.innerHTML = '';
+            
+            prizes.forEach(p => {
+                const div = document.createElement('div');
+                div.className = `prize-card bg-zinc-900 border border-zinc-700 hover:border-green-500 rounded-2xl p-6 cursor-pointer`;
+                div.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="text-green-400 text-2xl font-bold">${p.prize}</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-zinc-400 text-sm">Bid</span>
+                            <p class="text-2xl font-semibold text-white">${p.bid}</p>
+                        </div>
+                    </div>
+                `;
+                div.onclick = () => selectPrize(p, div);
+                container.appendChild(div);
+            });
+        }
+
+        let selectedElement = null;
+
+        function selectPrize(prize, element) {
+            // Remove previous selection
+            if (selectedElement) {
+                selectedElement.classList.remove('border-green-500', 'bg-green-500/10');
+            }
+            
+            // Select new
+            element.classList.add('border-green-500', 'bg-green-500/10');
+            selectedElement = element;
+            
+            document.getElementById('selected_prize').value = `Get ${prize.prize} = Bid ${prize.bid}`;
+        }
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            
+            // Update buttons
+            document.getElementById('btn-en').classList.toggle('bg-green-500', lang === 'en');
+            document.getElementById('btn-en').classList.toggle('text-black', lang === 'en');
+            document.getElementById('btn-es').classList.toggle('bg-green-500', lang === 'es');
+            document.getElementById('btn-es').classList.toggle('text-black', lang === 'es');
+            
+            // Update texts
+            const t = translations[lang];
+            
+            document.getElementById('bio-text').textContent = t.bio;
+            document.getElementById('trust-text1').textContent = t.trust1;
+            document.getElementById('trust-text2').textContent = t.trust2;
+            document.getElementById('slogan').textContent = t.slogan;
+            document.getElementById('request-btn').textContent = t.requestBtn;
+            document.getElementById('back-text').textContent = t.back;
+            document.getElementById('form-title').textContent = t.formTitle;
+            document.getElementById('name-label').textContent = t.nameLabel;
+            document.getElementById('phone-label').textContent = t.phoneLabel;
+            document.getElementById('notice-text').textContent = t.notice;
+            document.getElementById('submit-text').textContent = t.submit;
+        }
+
+        function goToForm() {
+            document.getElementById('welcome').classList.add('hidden');
+            document.getElementById('form-section').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function goBack() {
+            document.getElementById('form-section').classList.add('hidden');
+            document.getElementById('welcome').classList.remove('hidden');
+        }
+
+        // Form handling
+        document.getElementById('support-form').addEventListener('submit', function(e) {
+            const prizeValue = document.getElementById('selected_prize').value;
+            if (!prizeValue) {
+                e.preventDefault();
+                alert(currentLang === 'es' ? 'Por favor selecciona un premio' : 'Please select a prize');
+                return;
+            }
+        });
+
+        // Initialize
+        window.onload = function() {
+            populatePrizes();
+            switchLanguage('en'); // Default to English
+            
+            // Tailwind script already loaded via CDN
+        };
+    </script>
+</body>
+      </html>
